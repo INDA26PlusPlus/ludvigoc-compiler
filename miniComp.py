@@ -1,5 +1,6 @@
 from lexer import convertToTokens
 from parser import parse, Node
+from transpiler import transpile_to_python
 import argparse
 
 def printTree(treeList, depth = 0):
@@ -17,6 +18,7 @@ def printTree(treeList, depth = 0):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("-i", "--input", required=True)
+    parser.add_argument("-o", "--output", required=True)
 
     args = parser.parse_args()
 
@@ -37,3 +39,10 @@ if __name__ == "__main__":
     
     statements = parse(tokensList)
     printTree(statements)
+
+    python_code = transpile_to_python(statements)
+    print("Python Code:\n", python_code)
+
+    with open(args.output, "w") as file:
+        file.write(python_code)
+    print("Wrote python file: " + args.output)
